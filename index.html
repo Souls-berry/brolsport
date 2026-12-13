@@ -173,7 +173,7 @@ summary .icon{width:28px;height:28px;transition:transform .3s}
 /* The name and enquiries */
 .story{display:grid;grid-template-columns:1fr 1fr;background:var(--lime)}
 .story .photo-terrace{background-size:cover;background-position:center 39%;position:relative}
-.story .photo-terrace:after{content:"";position:absolute;right:-1px;bottom:-1px;border-right:clamp(74px,9vw,200px) solid var(--lime);border-top:clamp(114px,13.87vw,308px) solid transparent}
+.story .photo-terrace:after{content:"";position:absolute;right:0;bottom:0;border-right:clamp(74px,9vw,200px) solid var(--lime);border-top:clamp(114px,13.87vw,308px) solid transparent}
 .story-text{padding:var(--space) var(--gutter);max-width:980px;align-self:center}
 .story-text h2{margin-bottom:32px;font-size:clamp(62px,7vw,140px)}
 .story-text p:not(.tag){font-size:clamp(17px,1.35vw,23px);line-height:1.45;max-width:39ch;margin-bottom:16px;letter-spacing:-.015em}
@@ -223,7 +223,7 @@ small{font-size:14px;font-weight:400;color:var(--slate)}
 }
 @media(min-width:761px) and (max-aspect-ratio:1/1){
   .stage{min-height:min(83svh,89vw)}
-  .scene.photo-roar{background-position:68% top}
+  .scene.photo-roar{background-position:73% top}
   .scene:not(.photo-roar){left:20%}
   .intro{max-width:37vw}
 }
@@ -261,7 +261,8 @@ small{font-size:14px;font-weight:400;color:var(--slate)}
   .hero .tag.slash{margin-bottom:15px;font-size:11px;gap:13px}
   .hero :is(h1,h2){font-size:clamp(86px,min(23vw,13.8svh),132px);line-height:.84}
   .intro{font-size:17px;max-width:34ch;margin-top:18px;text-wrap:pretty}
-  .actions{margin-top:20px;gap:22px}
+  .hero .actions{margin-top:20px;gap:20px}
+  .hero .actions a,.contact-link{white-space:nowrap}
   .actions .button,.actions .text-link{font-size:14px;gap:10px;min-height:50px}
   .actions .button{padding-inline:16px}
   .actions .icon{width:18px}
@@ -287,7 +288,7 @@ small{font-size:14px;font-weight:400;color:var(--slate)}
   .info .button{min-height:48px}
   .info .text-link{margin:6px 0 0;font-size:14px;min-height:40px}
   .story{grid-template-columns:1fr}
-  .story .photo-terrace{aspect-ratio:1.26}
+  .story .photo-terrace{aspect-ratio:1.26;overflow:clip}
   .story-text h2{font-size:clamp(64px,15vw,90px)}
   .footer-top{padding-top:30px}
   footer nav{display:grid;grid-template-columns:auto auto;gap:0 30px}
@@ -315,14 +316,16 @@ small{font-size:14px;font-weight:400;color:var(--slate)}
   .contact{gap:36px}
   .mail{margin-top:20px}
 }
+@media(max-width:430px){
+  .hero .actions{gap:clamp(13px,4.4vw,19px)}
+  .hero .actions .button,.hero .actions .text-link{font-size:clamp(13px,3.34vw,14px);gap:7px}
+  .hero .actions .button{padding-inline:clamp(10px,3vw,13px)}
+  .actions .icon{width:16px}
+}
 @media(max-width:390px){
   :root{--gutter:18px}
   .bar{gap:12px}
   .brand{width:96px}
-  .hero .actions{gap:14px}.hero .actions .button{gap:6px}
-  .actions .button,.actions .text-link{gap:6px;font-size:13px}
-  .actions .button{padding-inline:11px}
-  .actions .icon{width:16px}
   .hero :is(h1,h2){font-size:23vw}
   .intro{font-size:16px}
   .stage{min-height:clamp(584px,calc(100svh - var(--nav)),830px);padding-bottom:78px}
@@ -331,6 +334,19 @@ small{font-size:14px;font-weight:400;color:var(--slate)}
   .kit-actions{gap:14px}
   .kit-actions .button{font-size:14px}
   .footnote{font-size:10px}
+}
+@media(max-width:355px){
+  :root{--gutter:15px;--nav:62px}
+  .hero .actions{gap:13px}
+  .hero .actions .text-link .icon,.contact-link .icon{display:none}
+  .contact-link{font-size:13px}
+  .stage{min-height:max(560px,calc(100svh - var(--nav)))}
+  .hero :is(h1,h2){font-size:22vw}
+  .hero .tag.slash{font-size:10px;margin-bottom:14px}
+  .preview{padding:14px 10px}
+  .patterns label{font-size:11px}
+  .swatches{gap:0}
+  .footer-top nav{gap:0 16px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
@@ -543,6 +559,7 @@ function toggleMenu(open) {
   nav.classList.toggle('shown',open);
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open ? 'Close navigation' : 'Open navigation');
+  if(open) nav.querySelector('a').focus({preventScroll:true});
 }
 listen('#menu',()=>toggleMenu(!nav.classList.contains('shown')));
 document.addEventListener('click', e => { if(!menu.contains(e.target)) toggleMenu(false); });
